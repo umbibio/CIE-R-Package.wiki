@@ -10,4 +10,17 @@
 
 1. TF-Gene interactions from CHIP-Seq experiments(CHIP Atlas)
 2. Curated TF-Gene, or Protein-Protein interactions from TRED, STRINGDB
+
+
+For uniformity, each created KB should have two tab delimited text files, one including information on the nodes in the network (entities) and the other information on edges (relationships) between the nodes. We call these files:
+
+  * KB.etns with 4 mandatory columns
+
+    * uid: an integer, a unique identifier for the node. 
+
+    * name: HGNC symbol of the entity
+
+    * id: Entrez id of the entity
+
+    * type: Biotype, one of the Protein, mRNA, Compound, Drug, etc.
  
