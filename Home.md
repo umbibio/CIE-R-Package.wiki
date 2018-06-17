@@ -7,20 +7,19 @@
 
 #### Intraction Types: 
 
-1. transcriptional regulatory interactions, such as TF-gene interactions
-1. post-transcriptional regulatory interactions, such a micro-RNA, transcript interactions, or phosphorylation
+1. Transcriptional Regulatory Interactions, such as TF-gene interactions
+1. Post-Transcriptional Regulatory interactions, such a micro-RNA, Transcript Interactions, or Phosphorylation
 1. Signaling
-1. protein-protein interactions
+1. Protein-Protein interactions
 
-#### First step:
- Combining high-confidence interaction from experimental interaction sources
+##### First step: Combining high-confidence interaction from experimental interaction sources
 
 *  TF-Gene interactions from CHIP-Seq experiments(CHIP Atlas)
 *  Curated TF-Gene, or Protein-Protein interactions from TRED, STRINGDB
 
-Each created KB should have two tab delimited text files, one including information on the nodes in the network (entities) and the other information on edges (relationships) between the nodes. We call these files:
+Each created KB should have two tab delimited text files, one including information on the nodes in the network (entities) and the other information on edges (relationships) between the nodes.These files are called KB.ents and KB.rels, each with 4 mandatory columns. 
 
-  * KB.etns with 4 mandatory columns
+  * KB.etns
 
     * uid: an integer, a unique identifier for each node
 
@@ -30,7 +29,7 @@ Each created KB should have two tab delimited text files, one including informat
 
     * type: Biotype, one of the Protein, mRNA, Compound, Drug, etc.
 
-  * KB.rels with 4 mandatory columns
+  * KB.rels 
     * uid: Unique integer identifier of the interaction (edge)
     * srcuid: uid of the source node (must match the uid in entity file)
     * trguid: uid of the target node (must match the uid in entity file) 
