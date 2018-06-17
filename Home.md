@@ -1,5 +1,6 @@
 # **CIE**: Causal Inference and Directional Enrichment Methods on Biological Networks
 
+?????👍 Introduction to the pipeline 
 
 ## Network Assembly 
 
@@ -34,3 +35,10 @@ Each created KB should have two tab delimited text files, one including informat
     * srcuid: uid of the source node (must match the uid in entity file)
     * trguid: uid of the target node (must match the uid in entity file) 
     * type: Type of interaction (one of increase, for up regulation, decrease, for down regulation, and Conflict for missing or conflicting information)
+
+
+Once the databases are parsed we can use the KB.ents and KB.rels files as reference networks to do next analysis.
+
+👍?????These Networks can be found **here -> link of the data. 
+
+👍?????Comment: We should put the final networks on the GitHub but not intermediate files and turn off revision control on large data files
