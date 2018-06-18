@@ -39,8 +39,8 @@ There is an R code available to this repository called parseKB.R that parse each
 
 Take a look at part of STRING.ents and STRING.rels as examples.
 
-<img src="https://github.com/umbibio/CIE/blob/master/pictures/chip.ents.jpg" width="200">
-<img src="https://github.com/umbibio/CIE/blob/master/pictures/chip.rels.jpg" width="200">
+<img src="https://github.com/umbibio/CIE/blob/master/images/chip.ents.jpg" width="a50">
+<img src="https://github.com/umbibio/CIE/blob/master/images/chip.rels.jpg" width="200">
 
 
 #### Using CHIP atlas parsed files. 
