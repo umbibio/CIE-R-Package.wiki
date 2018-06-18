@@ -1,6 +1,6 @@
 # **CIE**: Causal Inference and Directional and Unidirectional Enrichment Methods on Biological Networks
 
-👍 Introduction to the pipeline 
+👍 Introduction 
 
 ## Network Assembly 
 
@@ -43,14 +43,18 @@ Take a look at part of STRING.ents and STRING.rels as examples.
 <img src="https://github.com/umbibio/CIE/blob/master/pictures/rels.jpg" width="150">
 
 
-#### Using TRED, CHIP and STRING parsed files. 
+#### Using parsed files. 
+###### you can replace CHIP database with other parsed networks such as TRED, STRING and etc. 
 ```
-ents.file.TRED <- '/path/to/ents.TRED/'
-rels.file.TRE <- '/path/to/rels.TRED/'
+ents.file.CHIP <- '/path/to/ents.CHIP/'
+rels.file.CHIP <- '/path/to/rels.CHIP/'
 
 ents.TRED <- read.table(ents.file.TRED, sep = "\t", header = TRUE, stringAsFActors = FALSE)
 rels.TRED <- read.table(rels.file.TRED, sep = "\t", header = TRUE, stringAsFActors = FALSE)
 ```
+
+
+
 ## Inference Method
  * Undirectional Enrichment Analysis using **[Fisher exact test](https://en.wikipedia.org/wiki/Fisher%27s_exact_test)** method
 
