@@ -39,11 +39,11 @@ There is an R code available to this repository called parseKB.R that parse each
 
 Take a look at part of STRING.ents and STRING.rels as examples.
 
-<img src="https://github.com/umbibio/CIE/blob/master/pictures/ent.jpg" width="100">
-<img src="https://github.com/umbibio/CIE/blob/master/pictures/rels.jpg" width="150">
+<img src="https://github.com/umbibio/CIE/blob/master/pictures/chip.ents.jpg" width="200">
+<img src="https://github.com/umbibio/CIE/blob/master/pictures/chip.rels.jpg" width="200">
 
 
-#### Using parsed files. 
+#### Using CHIP atlas parsed files. 
 ###### you can replace CHIP database with other parsed networks such as TRED, STRING and etc. 
 ```
 ents.file.CHIP <- '/path/to/ents.CHIP/'
@@ -53,7 +53,7 @@ ents.TRED <- read.table(ents.file.TRED, sep = "\t", header = TRUE, stringAsFActo
 rels.TRED <- read.table(rels.file.TRED, sep = "\t", header = TRUE, stringAsFActors = FALSE)
 ```
 
-
+#### Obtaining more information about Transcription Factors from Human Genome Annotation(mart_human_TFs) and BHLH Transcription Factor(BHLH_TFS )
 
 ## Inference Method
  * Undirectional Enrichment Analysis using **[Fisher exact test](https://en.wikipedia.org/wiki/Fisher%27s_exact_test)** method
