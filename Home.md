@@ -36,9 +36,16 @@ Each created KB should have two tab delimited text files, one including informat
     * trguid: uid of the target node (must match the uid in entity file) 
     * type: Type of interaction (one of increase, for up regulation, decrease, for down regulation, and Conflict for missing or conflicting information)
 
+👍?????We should put the final networks on the GitHub but not intermediate files and turn off revision control on large data files
 
-Once the databases are parsed we can use the KB.ents and KB.rels files as reference networks to do next analysis.
+In order to obtain the KB files you need to load functions available in parseKB.R and write the output of runParseKBs.R into a specific directory on your local machine. Once the databases are parsed we can use the KB.ents and KB.rels files as reference networks to do next analysis.
 
-👍?????These Networks can be found **here -> link of the data. 
+See STRING.ents and STRING.rels as examples.
 
-👍?????Comment: We should put the final networks on the GitHub but not intermediate files and turn off revision control on large data files
+
+## Inference Method
+ * Undirectional Enrichment Analysis using **[Fisher exact test](https://en.wikipedia.org/wiki/Fisher%27s_exact_test)** method
+
+
+
+ * Directional Enrichment analysis using **[Quaternary](https://bioconductor.org/packages/release/bioc/html/QuaternaryProd.html)** method 
