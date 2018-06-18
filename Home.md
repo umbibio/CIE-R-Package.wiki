@@ -1,4 +1,4 @@
-# **CIE**: Causal Inference and Directional Enrichment Methods on Biological Networks
+# **CIE**: Causal Inference and Directional and Unidirectional Enrichment Methods on Biological Networks
 
 ?????👍 Introduction to the pipeline 
 
@@ -9,11 +9,10 @@
 #### Intraction Types: 
 
 1. Transcriptional Regulatory Interactions, such as TF-gene interactions
-1. Post-Transcriptional Regulatory interactions, such a micro-RNA, Transcript Interactions, or Phosphorylation
-1. Signaling
+1. Post-Transcriptional Regulatory interactions, such a micro-RNA, Transcript Interactions
 1. Protein-Protein interactions
 
-##### First step: Combining high-confidence interaction from experimental interaction sources
+##### First step: Extracting high-confidence interaction from experimental interaction sources
 
 *  TF-Gene interactions from CHIP-Seq experiments(CHIP Atlas)
 *  Curated TF-Gene, or Protein-Protein interactions from TRED, STRINGDB
@@ -36,11 +35,10 @@ Each created KB should have two tab delimited text files, one including informat
     * trguid: uid of the target node (must match the uid in entity file) 
     * type: Type of interaction (one of increase, for up regulation, decrease, for down regulation, and Conflict for missing or conflicting information)
 
-👍?????We should put the final networks on the GitHub but not intermediate files and turn off revision control on large data files
+You can use the KB.ents and KB.rels files which are available on the data folder. 
 
-In order to obtain the KB files you need to load functions available in parseKB.R and write the output of runParseKBs.R into a specific directory on your local machine. Once the databases are parsed KB.ents and KB.rels can be used as reference networks for further analysis.
+Take a look at part of STRING.ents and STRING.rels as examples.
 
-See STRING.ents and STRING.rels as examples.
 
 
 ## Inference Method
