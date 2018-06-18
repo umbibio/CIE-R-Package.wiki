@@ -1,6 +1,6 @@
 # **CIE**: Causal Inference and Directional and Unidirectional Enrichment Methods on Biological Networks
 
-?????👍 Introduction to the pipeline 
+👍 Introduction to the pipeline 
 
 ## Network Assembly 
 
@@ -35,7 +35,7 @@ Each created KB should have two tab delimited text files, one including informat
     * trguid: uid of the target node (must match the uid in entity file) 
     * type: Type of interaction (one of increase, for up regulation, decrease, for down regulation, and Conflict for missing or conflicting information)
 
-You can use the KB.ents and KB.rels files which are available on the data folder. 
+There is an R code available to this repository called parseKB.R that parse each data base and create the rels and ents file. STRING, TRED and CHIP-seq databases have been already parsed. So You can use the KB.ents and KB.rels files which are available on the data folder. 
 
 Take a look at part of STRING.ents and STRING.rels as examples.
 
