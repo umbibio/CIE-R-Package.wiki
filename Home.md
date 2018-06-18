@@ -38,7 +38,7 @@ Each created KB should have two tab delimited text files, one including informat
 
 👍?????We should put the final networks on the GitHub but not intermediate files and turn off revision control on large data files
 
-In order to obtain the KB files you need to load functions available in parseKB.R and write the output of runParseKBs.R into a specific directory on your local machine. Once the databases are parsed we can use the KB.ents and KB.rels files as reference networks to do next analysis.
+In order to obtain the KB files you need to load functions available in parseKB.R and write the output of runParseKBs.R into a specific directory on your local machine. Once the databases are parsed KB.ents and KB.rels can be used as reference networks for further analysis.
 
 See STRING.ents and STRING.rels as examples.
 
