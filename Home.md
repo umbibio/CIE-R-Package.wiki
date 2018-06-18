@@ -39,7 +39,8 @@ There is an R code available to this repository called parseKB.R that parse each
 
 Take a look at part of STRING.ents and STRING.rels as examples.
 
-
+<img src="https://github.com/umbibio/CIE/blob/master/pictures/ent.jpg" width="100">
+<img src="https://github.com/umbibio/CIE/blob/master/pictures/rels.jpg" width="150">
 
 ## Inference Method
  * Undirectional Enrichment Analysis using **[Fisher exact test](https://en.wikipedia.org/wiki/Fisher%27s_exact_test)** method
