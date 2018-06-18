@@ -37,9 +37,9 @@ Each created KB should have two tab delimited text files, one including informat
 
 There is an R code available to this repository called parseKB.R that parse each data base and create the rels and ents file. STRING, TRED and CHIP-seq databases have been already parsed. So You can use the KB.ents and KB.rels files which are available on the data folder. 
 
-Take a look at part of STRING.ents and STRING.rels as examples.
+Take a look at part of CHIP.ents and CHIP.rels as examples.
 
-<img src="https://github.com/umbibio/CIE/blob/master/images/chip.ents.jpg" width="a50">
+<img src="https://github.com/umbibio/CIE/blob/master/images/chip.ents.jpg" width="150">
 <img src="https://github.com/umbibio/CIE/blob/master/images/chip.rels.jpg" width="200">
 
 
@@ -53,11 +53,31 @@ ents.TRED <- read.table(ents.file.TRED, sep = "\t", header = TRUE, stringAsFActo
 rels.TRED <- read.table(rels.file.TRED, sep = "\t", header = TRUE, stringAsFActors = FALSE)
 ```
 
-#### Obtaining more information about Transcription Factors from Human Genome Annotation(mart_human_TFs) and BHLH Transcription Factor(BHLH_TFS )
+#### Obtaining more information about Transcription Factors from Human Genome Annotation(mart_human_TFs) and BHLH Transcription Factor(BHLH_TFS) and add those information to the rels file.
+
+```
+hs.TSs <- read.csv('/path/to/mart_human_TFs.csv')
+bHLH.TFs <- read.table('/path/to/BHLH_TFs.txt', sep = '\t', header = T, stringsAsFactors = F)
+
+ents.CHIP <- ents.CHIP %>% mutate(isTF = name %in% hs.TSs$HGNC.symbol)
+ents.CHIP <- ents.CHIP %>% mutate(isTF = name %in% hs.TSs$HGNC.symbol)
+```
+
+<img src="https://github.com/umbibio/CIE/blob/master/images/chip_tf.jpg" width="300">
+
+
+## Enrichment Analysis on Biology Networks
 
 ## Inference Method
  * Undirectional Enrichment Analysis using **[Fisher exact test](https://en.wikipedia.org/wiki/Fisher%27s_exact_test)** method
 
-
-
  * Directional Enrichment analysis using **[Quaternary](https://bioconductor.org/packages/release/bioc/html/QuaternaryProd.html)** method 
+
+### Experimental Case Study 
+
+In order to do the enrichment analysis you need to provide obtain sets of genes that are differentially expressed under specific experimental study. You can obtain those genes using different methods of RNA sequencing and various pipelines. 
+
+Here we are dealing with Differentailly expressed genes in the special Case of Fibroblast Phenotypic Plas- ticity. 
+
+
+
