@@ -91,4 +91,7 @@ ents.CHIP <- ents.CHIP %>% mutate(isTF = name %in% hs.TSs$HGNC.symbol)
 
 In order to do the [enrichment](https://en.wikipedia.org/wiki/Gene_set_enrichment_analysis) analysis you need to obtain sets of genes that are differentially expressed(DEGs) in a specific experimental study. You can obtain those genes using different pipelines containing necessary steps which process a large set of raw sequencing reads and create lists of gene transcripts, expression levels, and differentially expressed genes. 
 
-Here we are dealing with Differentailly expressed genes in the special Case of Fibroblast Phenotypic Plasticity. 
+Once you have the list of Differentially expressed genes in the following format, you can call processDEGS function to filter genes base on specific cutoffs for p-value and log fold change(FC).
+
+
+ 
