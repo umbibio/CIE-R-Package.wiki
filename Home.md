@@ -123,3 +123,13 @@ generateHypTabs function does this analysis and you just need to pass ent and re
 DEGs.CHIP.fisher <- generateHypTabs(ents.CHIP, rels.CHIP, your_DEG_list, verbose=T, method = "Fisher"
 DEGs.CHIP.fisher <- DEGs.CHIP.fisher %>% arrange(pval)
 ```
+
+👍 importing CT.fChIP.fisher.tsv 
+
+```r
+# fisher test
+DEGs.CHIP.quaternary <- generateHypTabs(ents.CHIP, rels.CHIP, your_DEG_list, verbose=T, method = "Quaternary"
+DEGs.CHIP.quaternary <- DEGs.CHIP.fisher %>% arrange(pval)
+```
+
+👍 importing CT.fChIP.quaternary.tsv
