@@ -113,3 +113,13 @@ It Also prints out how many evidences have been removes through this process.
 <caption align="bottom">Filtered DEGs</caption>
 <tr><td><img src='https://github.com/umbibio/CIE/blob/master/images/processDEGs.table.jpg' width="150"></td></tr>
 </table>
+
+At this point you can do enrichment analysis with the method of your interest either Un-directional(Fisher method) or directional(Quaternary method). 
+
+generateHypTabs function does this analysis and you just need to pass ent and rels of database, your lis of significant DEGs and the method of enrichment as argument of the function. 
+
+```r
+# fisher test
+DEGs.CHIP.fisher <- generateHypTabs(ents.CHIP, rels.CHIP, your_DEG_list, verbose=T, method = "Fisher"
+DEGs.CHIP.fisher <- DEGs.CHIP.fisher %>% arrange(pval)
+```
