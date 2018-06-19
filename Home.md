@@ -91,7 +91,25 @@ ents.CHIP <- ents.CHIP %>% mutate(isTF = name %in% hs.TSs$HGNC.symbol)
 
 In order to do the [enrichment](https://en.wikipedia.org/wiki/Gene_set_enrichment_analysis) analysis you need to obtain sets of genes that are differentially expressed(DEGs) in a specific experimental study. You can obtain those genes using different pipelines containing necessary steps which process a large set of raw sequencing reads and create lists of gene transcripts, expression levels, and differentially expressed genes. 
 
-Once you have the list of Differentially expressed genes in the following format, you can call processDEGS function to filter genes base on specific cutoffs for p-value and log fold change(FC).
+Once you have the list of Differentially expressed genes in the following format, you can call processDEGs function to filter genes based on specific cutoffs for p-value and log fold change(FC) to keep the statistically significant genes.
 
+<table class="image">
+<caption align="bottom">DEGs</caption>
+<tr><td><img src='https://github.com/umbibio/CIE/blob/master/images/CXCL12.vs.TGFb.jpg' width="250"></td></tr>
+</table>
 
- 
+This processDEGs function maps the entrez ids to the corresponding ids in ents file obtained from CHIP-seq DB and extract the uid of the significant genes, while evaluating the fold change values. It adds either 1 or -1 to val column for the cases that Foldchange is positive or negative. Positive Fold Change represents  up-regulation in gene expression level, where negative Fold change represents down-regulation. 
+
+```r
+DEGs.CHIP.e <- processDEGs(your_DEG_list, ents.CHIP, rels.CHIP, p.thresh = 0.05, fc.thresh = log(1.5))
+```
+It Also prints out how many evidences have been removes through this process. 
+
+```
+"1283 evidence removed!"
+```
+
+<table class="image">
+<caption align="bottom">Filtered DEGs</caption>
+<tr><td><img src='https://github.com/umbibio/CIE/blob/master/images/processDEGs.table.jpg' width="150"></td></tr>
+</table>
