@@ -41,7 +41,7 @@ There is an R code available on this repository called parseKB.R that parses eac
 
 ##### Using CHIP atlas parsed files. 
 ###### you can replace CHIP database with other parsed networks such as TRED, STRING and etc. 
-```
+```r
 ents.file.CHIP <- '/path/to/ents.CHIP/'
 rels.file.CHIP <- '/path/to/rels.CHIP/'
 
@@ -62,9 +62,10 @@ rels.TRED <- read.table(rels.file.TRED, sep = "\t", header = TRUE, stringAsFActo
 
 
 #### Second step
- Obtaining more information about Transcription Factors from Human Genome Annotation(mart_human_TFs) and BHLH Transcription Factor(BHLH_TFS) and add those information to the ents file.
 
-```
+Obtaining more information about Transcription Factors from Human Genome Annotation(mart_human_TFs) and BHLH Transcription Factor(BHLH_TFS) and add those information to the ents file.
+
+```r
 hs.TSs <- read.csv('/path/to/mart_human_TFs.csv')
 bHLH.TFs <- read.table('/path/to/BHLH_TFs.txt', sep = '\t', header = T, stringsAsFactors = F)
 
@@ -88,6 +89,6 @@ ents.CHIP <- ents.CHIP %>% mutate(isTF = name %in% hs.TSs$HGNC.symbol)
 
 ### Experimental Case Study 
 
-In order to do the enrichment analysis you need to obtain sets of genes that are differentially expressed in a specific experimental study. You can obtain those genes using different methods of RNA sequencing and various pipelines. 
+In order to do the [enrichment](https://en.wikipedia.org/wiki/Gene_set_enrichment_analysis) analysis you need to obtain sets of genes that are differentially expressed(DEGs) in a specific experimental study. You can obtain those genes using different pipelines containing necessary steps which process a large set of raw sequencing reads and create lists of gene transcripts, expression levels, and differentially expressed genes. 
 
 Here we are dealing with Differentailly expressed genes in the special Case of Fibroblast Phenotypic Plasticity. 
