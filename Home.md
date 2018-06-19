@@ -1,18 +1,19 @@
-# **CIE**: Causal Inference and Directional and Unidirectional Enrichment Methods on Biological Networks
+# **CIE**: Causal Inference and Directional and Unidirectional Enrichment analysis on Biological Networks
 
 👍 Introduction 
 
 ## Network Assembly 
 
-#### Construction of a knowledgable KB of Bimolecular Interaction 
+### Construction of a knowledgable KB of Bimolecular Interaction 
 
-#### Intraction Types: 
+#### The Intraction Types that we are considering in this pipeline: 
 
 1. Transcriptional Regulatory Interactions, such as TF-gene interactions
 1. Post-Transcriptional Regulatory interactions, such a micro-RNA, Transcript Interactions
 1. Protein-Protein interactions
 
-##### First step: Extracting high-confidence interaction from experimental interaction sources
+####   First step
+ Extracting high-confidence interaction from experimental interaction sources
 
 *  TF-Gene interactions from CHIP-Seq experiments(CHIP Atlas)
 *  Curated TF-Gene, or Protein-Protein interactions from TRED, STRINGDB
@@ -35,15 +36,10 @@ Each created KB should have two tab delimited text files, one including informat
     * trguid: uid of the target node (must match the uid in entity file) 
     * type: Type of interaction (one of increase, for up regulation, decrease, for down regulation, and Conflict for missing or conflicting information)
 
-There is an R code available to this repository called parseKB.R that parse each data base and create the rels and ents file. STRING, TRED and CHIP-seq databases have been already parsed. So You can use the KB.ents and KB.rels files which are available on the data folder. 
-
-Take a look at part of CHIP.ents and CHIP.rels as examples.
-
-<img src="https://github.com/umbibio/CIE/blob/master/images/chip.ents.jpg" width="150">
-<img src="https://github.com/umbibio/CIE/blob/master/images/chip.rels.jpg" width="200">
+There is an R code available on this repository called parseKB.R that parses each database and creates the rels and ents file. STRING, TRED and CHIP-seq databases have been already parsed. So You can use the KB.ents and KB.rels files available on the data folder. 
 
 
-#### Using CHIP atlas parsed files. 
+##### Using CHIP atlas parsed files. 
 ###### you can replace CHIP database with other parsed networks such as TRED, STRING and etc. 
 ```
 ents.file.CHIP <- '/path/to/ents.CHIP/'
@@ -52,8 +48,21 @@ rels.file.CHIP <- '/path/to/rels.CHIP/'
 ents.TRED <- read.table(ents.file.TRED, sep = "\t", header = TRUE, stringAsFActors = FALSE)
 rels.TRED <- read.table(rels.file.TRED, sep = "\t", header = TRUE, stringAsFActors = FALSE)
 ```
+###### Take a look at part of CHIP.ents and CHIP.rels as examples.
 
-#### Obtaining more information about Transcription Factors from Human Genome Annotation(mart_human_TFs) and BHLH Transcription Factor(BHLH_TFS) and add those information to the rels file.
+<table class="image">
+<caption align="bottom">CHIP.ents</caption>
+<tr><td><img src='https://github.com/umbibio/CIE/blob/master/images/chip.ents.jpg' width="250"></td></tr>
+</table>
+
+<table class="image">
+<caption align="bottom">CHIP.rels</caption>
+<tr><td><img src="https://github.com/umbibio/CIE/blob/master/images/chip.rels.jpg" width="250"></td></tr>
+</table>
+
+
+#### Second step
+ Obtaining more information about Transcription Factors from Human Genome Annotation(mart_human_TFs) and BHLH Transcription Factor(BHLH_TFS) and add those information to the ents file.
 
 ```
 hs.TSs <- read.csv('/path/to/mart_human_TFs.csv')
@@ -63,7 +72,11 @@ ents.CHIP <- ents.CHIP %>% mutate(isTF = name %in% hs.TSs$HGNC.symbol)
 ents.CHIP <- ents.CHIP %>% mutate(isTF = name %in% hs.TSs$HGNC.symbol)
 ```
 
-<img src="https://github.com/umbibio/CIE/blob/master/images/chip_tf.jpg" width="300">
+<table class="image">
+<caption align="bottom">CHIP.ents</caption>
+<tr><td><img src="https://github.com/umbibio/CIE/blob/master/images/chip_tf.jpg" width="300"></td></tr>
+</table>
+
 
 
 ## Enrichment Analysis on Biology Networks
@@ -75,9 +88,6 @@ ents.CHIP <- ents.CHIP %>% mutate(isTF = name %in% hs.TSs$HGNC.symbol)
 
 ### Experimental Case Study 
 
-In order to do the enrichment analysis you need to provide obtain sets of genes that are differentially expressed under specific experimental study. You can obtain those genes using different methods of RNA sequencing and various pipelines. 
+In order to do the enrichment analysis you need to obtain sets of genes that are differentially expressed in a specific experimental study. You can obtain those genes using different methods of RNA sequencing and various pipelines. 
 
-Here we are dealing with Differentailly expressed genes in the special Case of Fibroblast Phenotypic Plas- ticity. 
-
-
-
+Here we are dealing with Differentailly expressed genes in the special Case of Fibroblast Phenotypic Plasticity. 
