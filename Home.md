@@ -129,7 +129,7 @@ DEGs.CHIP.fisher <- DEGs.CHIP.fisher %>% arrange(pval)
 ```r
 # Quaternary test
 DEGs.CHIP.quaternary <- generateHypTabs(ents.CHIP, rels.CHIP, your_DEG_list, verbose=T, method = "Quaternary"
-DEGs.CHIP.quaternary <- DEGs.CHIP.fisher %>% arrange(pval)
+DEGs.CHIP.quaternary <- DEGs.CHIP.quaternary %>% arrange(pval.down)
 ```
 
 👍 importing CT.fChIP.quaternary.tsv
