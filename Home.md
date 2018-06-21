@@ -104,7 +104,9 @@ This processDEGs function maps the entrez ids to the corresponding ids in ents f
 ```r
 DEGs.CHIP.e <- processDEGs(your_DEG_list, ents.CHIP, rels.CHIP, p.thresh = 0.05, fc.thresh = log(1.5))
 ```
-It Also prints out how many evidences have been removes through this process. 
+It Also prints out how many evidences have been removed through this process. 
+
+here is an example.
 
 ```
 "1283 evidence removed!"
