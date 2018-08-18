@@ -1,6 +1,6 @@
-## Table of Contents
-[Inference Methods Used](#inference-methods)
-[Experimental Case Study](#experimental-case-study)
+## Table of Contents  
+[Inference Methods Used](#inference-methods)  
+[Experimental Case Study](#experimental-case-study)  
 
 ## Inference Methods
  * Undirectional Enrichment Analysis using **[Fisher exact test](https://en.wikipedia.org/wiki/Fisher%27s_exact_test)** method
