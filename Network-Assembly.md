@@ -1,7 +1,7 @@
 ## Table of Contents
-[Information on Existing Preprocessed Data](#Information-on-Existing-Preprocessed-Data)  
+[Information on Existing Preprocessed Data](#information-on-existing-preprocessed-data)  
   
-[Pointers for Gathering and Preprocessing Data for other Conditions](#Pointers-for-Gathering-and-Preprocessing-Data-for-other-Conditions)
+[Pointers for Gathering and Preprocessing Data for other Conditions](#pointers-for-gathering-and-preprocessing-data-for-other-conditions)
 
 ## Information on Existing Preprocessed Data 
 
@@ -80,4 +80,37 @@ ents.CHIP <- ents.CHIP %>% mutate(isTF = name %in% hs.TSs$HGNC.symbol)
 ## Pointers for Gathering and Preprocessing Data for other Conditions
 
 ### ChIP Atlas
-There are two functions and one shell script that are needed to fetch and transmute raw ChIP Atlas data into the datatype required by CIE.  To get the data from ChIP Atlas, you can use the following shell script, located in [CIE/inst/dataPreProcessing/shell-scripts/ChIP-Atlas](https://github.com/umbibio/CIE/blob/master/inst/dataPreProcessing/shell-scripts/ChIP-Atlas/command.txt).  
+There are at least one function and one shell script that are needed to fetch and transmute raw ChIP Atlas data into the datatype required by CIE.  To get the data from ChIP Atlas, you can use the following shell script, located in [CIE/inst/dataPreProcessing/shell-scripts/ChIP-Atlas](https://github.com/umbibio/CIE/blob/master/inst/dataPreProcessing/shell-scripts/ChIP-Atlas/command.txt).  It relies on a list of antigens, which we provide for the human portion of ChIP Atlas in the same folder. To review other genomes and the download options available for them, you can visit the index page [here](http://dbarchive.biosciencedbc.jp/kyushu-u/).  Overall, you just need a simple shell script to download all the tables.   
+Once you have done this, you can process the ChIP Atlas data for use in one of two ways.  The first of these is to process it so it can be filtered by our filtering function.  The second of these is to process the entire database directly to .ents and .rels tables, which is not recommended for large subsets of the database.
+[Jump to Process to Filter Later](#processing-to-filter-later)
+[Jump to Process Without Filtering](#processing-without-filtering)
+### Processing to Filter Later
+To get started, you will need to source the file parseKBs.R, which is located in inst/data
+To process the data to filter later, execute the following command after installing and loading CIE in your R environment.  
+```r
+chip-atlas <- parseChIP("path/to/tsv/files/", processToFilterLater=TRUE)
+```  
+Please note, if you are using a genome whose structure does not have the regulator name in the title of the table, you will have to modify the source code.  The end result should be a list of data frames, each with the following features:
+* Each table depicts interactions with a unique regulator
+* The first column is the name of the regulator, repeated
+* The remaining columns are:
+ * The name of the target
+ * The average binding score across experiments for that target
+ * The remaining variable number of columns should be the experiment-specific binding scores for each target, where each column contains a unique experiment.  
+  
+Once this has been done, you can write your new chip-atlas file with an appropriately named .rds file.  Current functions expect the file to be named chip-atlas-*kb.rds where * is one of 1, 5, or 10.  If you need a different file name, you can change the line of filterChIPAtlas where the .rds file is read in to accommodation this.  Below is an example of how you could save and use the code if the tables you pulled are the targets where binding occurred within 1kb of the TSS.   
+```r
+saveRDS(chip-atlas, "chip-atlas-1kb.rds")
+```
+You could then use this file with filterChIPAtlas without modification  
+```r
+entsRels <- filterChIPAtlas(1, NA, "auto", databaseDir="path/to/directory/where/you/saved/the/rds")
+```  
+### Processing Without Filtering
+To generate .ents and .rels tables from the entire set of downloaded files from ChIP Atlas without filtering you can run the following commands in an R environment which has CIE installed and loaded.
+```r
+entsRels <- parseChIP(/path/to/downloaded/raw/data/)
+ents <- entsRels$ents
+rels <- entsRels$rels
+```
+For more information on these functions, please review the package documentation.
