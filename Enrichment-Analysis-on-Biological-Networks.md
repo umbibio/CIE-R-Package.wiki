@@ -1,5 +1,6 @@
 ## Table of Contents  
 [Inference Methods Used](#inference-methods)  
+  
 [Experimental Case Study](#experimental-case-study)  
 
 ## Inference Methods
