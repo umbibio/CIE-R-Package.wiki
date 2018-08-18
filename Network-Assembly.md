@@ -81,9 +81,10 @@ ents.CHIP <- ents.CHIP %>% mutate(isTF = name %in% hs.TSs$HGNC.symbol)
 
 ### ChIP Atlas
 There are at least one function and one shell script that are needed to fetch and transmute raw ChIP Atlas data into the datatype required by CIE.  To get the data from ChIP Atlas, you can use the following shell script, located in [CIE/inst/dataPreProcessing/shell-scripts/ChIP-Atlas](https://github.com/umbibio/CIE/blob/master/inst/dataPreProcessing/shell-scripts/ChIP-Atlas/command.txt).  It relies on a list of antigens, which we provide for the human portion of ChIP Atlas in the same folder. To review other genomes and the download options available for them, you can visit the index page [here](http://dbarchive.biosciencedbc.jp/kyushu-u/).  Overall, you just need a simple shell script to download all the tables.   
-Once you have done this, you can process the ChIP Atlas data for use in one of two ways.  The first of these is to process it so it can be filtered by our filtering function.  The second of these is to process the entire database directly to .ents and .rels tables, which is not recommended for large subsets of the database.
-[Jump to Process to Filter Later](#processing-to-filter-later)
-[Jump to Process Without Filtering](#processing-without-filtering)
+Once you have done this, you can process the ChIP Atlas data for use in one of two ways.  The first of these is to process it so it can be filtered by our filtering function.  The second of these is to process the entire database directly to .ents and .rels tables, which is not recommended for large subsets of the database.  
+  
+[Jump to Process to Filter Later](#processing-to-filter-later)  
+[Jump to Process Without Filtering](#processing-without-filtering)  
 ### Processing to Filter Later
 To get started, you will need to source the file parseKBs.R, which is located in inst/data
 To process the data to filter later, execute the following command after installing and loading CIE in your R environment.  
