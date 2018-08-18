@@ -1,4 +1,9 @@
-### Construction of a knowledgable KB of Bimolecular Interaction 
+## Table of Contents
+[Information on Existing Preprocessed Data](#Information-on-Existing-Preprocessed-Data)  
+  
+[Pointers for Gathering and Preprocessing Data for other Conditions](#Pointers-for-Gathering-and-Preprocessing-Data-for-other-Conditions)
+
+## Information on Existing Preprocessed Data 
 
 #### The Intraction Types that we are considering in this pipeline: 
 
@@ -12,7 +17,7 @@
 *  TF-Gene interactions from CHIP-Seq experiments(CHIP Atlas)
 *  Curated TF-Gene, or Protein-Protein interactions from TRED, STRINGDB
 
-Each created KB should have two tab delimited text files, one including information on the nodes in the network (entities) and the other information on edges (relationships) between the nodes.These files are called KB.ents and KB.rels, each with 4 mandatory columns. 
+Each extracted dataset should have two tab delimited text files, one including information on the nodes in the network (entities) and the other information on edges (relationships) between the nodes.These files are called KB.ents and KB.rels, each with 4 mandatory columns. 
 
   * KB.etns
 
@@ -46,12 +51,12 @@ rels.TRED <- read.table(rels.file.TRED, sep = "\t", header = TRUE, stringAsFActo
 
 <table class="image">
 <caption align="bottom">CHIP.ents</caption>
-<tr><td><img src='https://github.com/umbibio/CIE/blob/master/images/chip.ents.jpg' width="250"></td></tr>
+<tr><td><img src='https://github.com/umbibio/CIE/blob/master/inst/images/chip.ents.jpg' width="250"></td></tr>
 </table>
 
 <table class="image">
 <caption align="bottom">CHIP.rels</caption>
-<tr><td><img src="https://github.com/umbibio/CIE/blob/master/images/chip.rels.jpg" width="250"></td></tr>
+<tr><td><img src="https://github.com/umbibio/CIE/blob/master/inst/images/chip.rels.jpg" width="250"></td></tr>
 </table>
 
 
@@ -69,5 +74,10 @@ ents.CHIP <- ents.CHIP %>% mutate(isTF = name %in% hs.TSs$HGNC.symbol)
 
 <table class="image">
 <caption align="bottom">CHIP.ents</caption>
-<tr><td><img src="https://github.com/umbibio/CIE/blob/master/images/chip_tf.jpg" width="300"></td></tr>
+<tr><td><img src="https://github.com/umbibio/CIE/blob/master/inst/images/chip_tf.jpg" width="300"></td></tr>
 </table>
+
+## Pointers for Gathering and Preprocessing Data for other Conditions
+
+### ChIP Atlas
+There are two functions and one shell script that are needed to fetch and transmute raw ChIP Atlas data into the datatype required by CIE.  To get the data from ChIP Atlas, you can use the following shell script, located in [CIE/inst/dataPreProcessing/shell-scripts/ChIP-Atlas](https://github.com/umbibio/CIE/blob/master/inst/dataPreProcessing/shell-scripts/ChIP-Atlas/command.txt).  
