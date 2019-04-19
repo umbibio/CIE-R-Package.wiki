@@ -44,8 +44,8 @@ There is an R code available on this repository called parseKB.R that parses eac
 ents.file.CHIP <- '/path/to/ents.CHIP/'
 rels.file.CHIP <- '/path/to/rels.CHIP/'
 
-ents.TRED <- read.table(ents.file.TRED, sep = "\t", header = TRUE, stringAsFActors = FALSE)
-rels.TRED <- read.table(rels.file.TRED, sep = "\t", header = TRUE, stringAsFActors = FALSE)
+ents.ChIP <- read.table(ents.file.ChIP, sep = "\t", header = TRUE, stringAsFActors = FALSE)
+rels.ChIP <- read.table(rels.file.ChIP, sep = "\t", header = TRUE, stringAsFActors = FALSE)
 ```
 ###### Take a look at part of CHIP.ents and CHIP.rels as examples.
 
@@ -58,6 +58,7 @@ rels.TRED <- read.table(rels.file.TRED, sep = "\t", header = TRUE, stringAsFActo
 <caption align="bottom">CHIP.rels</caption>
 <tr><td><img src="https://github.com/umbibio/CIE/blob/master/inst/images/chip.rels.jpg" width="250"></td></tr>
 </table>
+
 
 
 #### Second step
