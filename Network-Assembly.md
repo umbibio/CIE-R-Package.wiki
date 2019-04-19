@@ -19,7 +19,7 @@
 
 Each extracted dataset should have two tab delimited text files, one including information on the nodes in the network (entities) and the other information on edges (relationships) between the nodes.These files are called KB.ents and KB.rels, each with 4 mandatory columns. 
 
-  * KB.etns
+  * KB.ents
 
     * uid: an integer, a unique identifier for each node
 
