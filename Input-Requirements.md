@@ -1,7 +1,9 @@
 ## Table of Contents
 [DGE table](#DGEs)
+
 [Database](#Database)
-[Method][#Method]
+
+[Method](#Method)
 
 ## Parameters required for CIE
 1. **DGEs**, a table of differentially expressed genes
