@@ -1,7 +1,7 @@
 ## Table of Contents
 
 ## Parameters required for CIE
-1. _DGEs_, a table of differentially expressed genes
+1. **DGEs**, a table of differentially expressed genes
 2. _databaseType_ and a valid directory (_databaseDir_) to the location of those files or _ents_ and _rels_ as dataframes provided from the environment
 3. _method_ of enrichment
 
