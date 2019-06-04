@@ -13,7 +13,7 @@
 To run CIE on data from your own experiment, you need the differential gene expression (DGE) table resulting from an RNA-seq pipeline analysis of your raw RNA-seq data.  Our pipeline expects this table to have a specific format, which should be roughly like the following snapshot of our data.  Your column names don't need to be exactly the same, but the columns themselves should be some form of Entrez id,  p-value, and fold change.
 <table class="image">
 <caption align="bottom">DGEs</caption>
-<tr><td><img src='https://github.com/umbibio/CIE/blob/master/inst/images/CXCL12.vs.TGFb.jpg' width="250"></td></tr>
+<tr><td><img src='https://github.com/umbibio/CIE-R-Package/blob/master/inst/images/CXCL12.vs.TGFb.jpg' width="250"></td></tr>
 </table>
 
 When the DGE table is processed, it is filtered using the parameters provided in the call to runCIE().  Only genes which are significantly deferentially expressed based on the provided criteria and exist in the database requested will be used in calculating enrichment.
