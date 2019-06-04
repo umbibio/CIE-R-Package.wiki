@@ -60,7 +60,7 @@ The DGE data will now be filtered and look like the table below.
 
 <table class="image">
 <caption align="bottom">Filtered DEGs</caption>
-<tr><td><img src='https://github.com/umbibio/CIE/blob/master/images/processDEGs.table.jpg' width="150"></td></tr>
+<tr><td><img src='https://github.com/umbibio/CIE-R-Package/blob/master/images/processDEGs.table.jpg' width="150"></td></tr>
 </table>
 
 After the DGEs have been filtered and additional information has been added to the ents and rels tables (such as whether they target a specific gene or are human transcription factors, as in the example call), enrichment can commence.  In this case, we are using Fisher as Quaternary is a more computationally expensive Fisher on data which does not indicate the direction of regulation.  Enrichment would also be a good choice.  If we were using a database which annotates the direction of regulation such as TRRUST or STRINGdb, Quaternary would be a good choice as it combines directional enrichment with unidirectional enrichment.  Ternary only works if all of your data has a noted direction of regulation.  As most databases have entries marked as "conflict" (meaning there is conflicting evidence), Ternary will fail.  However, if you should have a database which is all directional and not annotated as conflict, Ternary is a lighter alternative to Quaternary.
