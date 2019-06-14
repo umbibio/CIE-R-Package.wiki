@@ -6,7 +6,7 @@ Identification of active regulatory pathways under specific molecular and enviro
 
 ## Table of Contents:
 ### [Network Assembly](https://github.com/umbibio/CIE/wiki/Network-Assembly)
-Information on processing existing databases for use with CIE, including information on how we prepared the pre-processed data available for download through our [app](http://markov.math.umb.edu/CIE/)
+Information on processing existing databases for use with CIE, including information on how we prepared the pre-processed data available for download through our [app](https://markov.math.umb.edu/app/cie)
 ### [Input Requirements](https://github.com/umbibio/CIE-R-Package/wiki/Input-Requirements)
 Information on the inputs required for running CIE
 ### [Graphing](https://github.com/umbibio/CIE-R-Package/wiki/Graphing)
