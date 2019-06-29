@@ -1,13 +1,8 @@
-## Table of Contents
-
-### Differential Gene Expression (DGE) Data
-CXCL12 v TGFB, stored as a .tsv
-
-Sample Input Data for E2F3, MYC, and RAS preturbation, available through the download page on our app
+Sample input differential gene expression data for E2F3, MYC, and RAS over-expression experiments are available through the download page of the [web-app](https://markov.math.umb.edu/app/cie).
 
 ### Methods and Networks
 
-[Basic Analysis with Sample Data](#Basic-Analysis-with-Sample-Data)
+[Directional enrichment on tissue-corrected ChIP-netowrk](#Basic-Analysis-with-Sample-Data)
 
 [Advanced Analysis - CXCL12 v TGFB](#Advanced-Analysis---CXCL12-v-TGFB)
 
