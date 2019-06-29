@@ -1,8 +1,14 @@
-Sample input differential gene expression data for E2F3, MYC, and RAS over-expression experiments are available through the download page of the [web-app](https://markov.math.umb.edu/app/cie).
+Sample input differential gene expression data for E2F3, MYC, and RAS over-expression experiments, as well as regulatory network files, are available through the download page of the [web-app](https://markov.math.umb.edu/app/cie). To run the code as outlined in the following examples, please download the files and use the following hierarchy:
+
+Within the root directory where the R-package is installed create the following directories:
+1. KB: This folder will hold network files.
+2. DEG: This folder will hold DEG profiles. 
 
 ### Methods and Networks
 
 [Directional enrichment on tissue-corrected ChIP-netowrk](#Basic-Analysis-with-Sample-Data)
+[Fisher enrichment on TRED network](#Basic-Analysis-with-Sample-Data)
+["Mixed" enrichment on STRING-DB](#Basic-Analysis-with-Sample-Data)
 
 [Advanced Analysis - CXCL12 v TGFB](#Advanced-Analysis---CXCL12-v-TGFB)
 
@@ -10,8 +16,8 @@ Sample input differential gene expression data for E2F3, MYC, and RAS over-expre
 
 [Quaternary - Tissue Corrected ChIP Atlas](#quaternary---tissue-corrected-chIP-atlas)
 
-### Basic Analysis with Sample Data
-This section outlines a basic analysis that can be completed with the sample input data.  Here we use Fisher enrichment because it requires less computational time and yields comparable results.  The dataset selected is tissue corrected ChIP Atlas for "all" tissues.  These interactions are high-quality and generalizable enough to work on a variety of datasets.  To begin with, the data is read in to a list of data frames.
+### Directional enrichment on Tissue corrected ChIP-network
+This section outlines the basic usage of directional enrichment on tissue corrected ChIP-network. For directional enrichment, we use Ternary scoring statistic, a generalization of the Fisher's exact test that takes the ridection of regulation into consideration. The network dataset selected is tissue corrected ChIP Atlas for "all" tissues.  These interactions are high-quality and generalizable enough to work on a variety of datasets.  To begin with, the data is read in to a list of data frames.
 ```R
 ## This assumes that you have a folder that includes only the sample input at
 ## The path path/to/sample/input/
