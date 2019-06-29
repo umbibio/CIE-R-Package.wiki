@@ -4,10 +4,15 @@ Within the root directory where the R-package is installed create the following 
 1. KB: This folder will hold network files.
 2. DEG: This folder will hold DEG profiles. 
 
+(Corey: Using this folder hierarchy, where we instruct the user where to save the files, we can simply assume that files exists and use relative paths to read them in and run the enrichment. This should not take more than 2-3 lines of code. 
+
+For graphig and enrichment using ChIP filtering stuff you can add them as separate sections: Visualizing the results and Running enrichment on Filtered ChIP-atlas.  Most user will run ternary on tissue corrected ChIP/TRRUST or quaternary on STRING-DB.)
 ### Methods and Networks
 
 [Directional enrichment on tissue-corrected ChIP-netowrk](#Basic-Analysis-with-Sample-Data)
+
 [Fisher enrichment on TRED network](#Basic-Analysis-with-Sample-Data)
+
 ["Mixed" enrichment on STRING-DB](#Basic-Analysis-with-Sample-Data)
 
 [Advanced Analysis - CXCL12 v TGFB](#Advanced-Analysis---CXCL12-v-TGFB)
