@@ -23,6 +23,8 @@ For graphig and enrichment using ChIP filtering stuff you can add them as separa
 
 ### Directional enrichment on Tissue corrected ChIP-network
 This section outlines the basic usage of directional enrichment on tissue corrected ChIP-network. For directional enrichment, we use Ternary scoring statistic, a generalization of the Fisher's exact test that takes the ridection of regulation into consideration. The network dataset selected is tissue corrected ChIP Atlas for "all" tissues.  These interactions are high-quality and generalizable enough to work on a variety of datasets.  To begin with, the data is read in to a list of data frames.
+
+(Corey: please keep it simple: read.table ... point to a specific name in the KB and DEG tables.)
 ```R
 ## This assumes that you have a folder that includes only the sample input at
 ## The path path/to/sample/input/
