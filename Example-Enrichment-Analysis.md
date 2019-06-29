@@ -3,10 +3,59 @@
 ### Differential Gene Expression (DGE) Data
 CXCL12 v TGFB, stored as a .tsv
 
+Sample Input Data for E2F3, MYC, and RAS preturbation, available through the download page on our app
+
 ### Methods and Networks
+
+[Basic Analysis with Sample Data](#Basic-Analysis-with-Sample-Data)
+
+[Advanced Analysis - CXCL12 v TGFB](#Advanced-Analysis---CXCL12-v-TGFB)
+
 [Fisher - Filtered ChIP Atlas](#fisher---filtered-chip-atlas)
 
 [Quaternary - Tissue Corrected ChIP Atlas](#quaternary---tissue-corrected-chIP-atlas)
+
+### Basic Analysis with Sample Data
+This section outlines a basic analysis that can be completed with the sample input data.  Here we use Fisher enrichment because it requires less computational time and yields comparable results.  The dataset selected is tissue corrected ChIP Atlas for "all" tissues.  These interactions are high-quality and generalizable enough to work on a variety of datasets.  To begin with, the data is read in to a list of data frames.
+```R
+## This assumes that you have a folder that includes only the sample input at
+## The path path/to/sample/input/
+files <- list.files("path/to/sample/input/", "*.txt")
+dges <- lapply(paste("path/to/sample/input/", files, sep=""), function(x) {
+	read.table(x, header=T, sep="\t") } )
+
+names <- strsplit(files, "\\.")
+names(dges) <- lapply(names, function(x) {x[1]})
+```
+The next step is to get the tables of entries (ents) and relations (rels) in the network, tissue-corrected ChIP.  This can be done in one line as shown below.  The contents of the tissue-corrected ChIP folder are required to be at the path specified by path/to/tissue-corrected/ChIP.
+```R
+## Read in the ents and rels tables.  Here they are being returned by the function filterChIPAtlas with the parameter for annotated data set to true.
+## This use of the function requires a path to the folder containing the
+## annotated ents and rels files.
+ChIPtissCorr <- filterChIPAtlas(NULL, NULL, NULL, cellLineType="all",
+						writeToFile = FALSE,
+						databaseDir="path/to/tissue-corrected/ChIP",
+						tissueCorrect=TRUE)
+```
+We can then utilize the list processing functionality of CIE to process all three of these dataframes in one call.
+```R
+enrichmentSamp <- runCIE(NULL, NULL,
+			      DGEs = dges,
+			      methods = "Fisher", useFile=F,
+			      ents=ChIPtissCorr$ChIPall.ents,
+	       		      rels=ChIPtissCorr$ChIPall.rels,
+			      hypTabs = "1")
+```
+These results can then be graphed with a similar one-line function call.  However, the graphing library must be manually loaded before use.
+```R
+library(rcytoscapejs)
+createCytoGraph(enrichmentSamp, ChIPtissCorr$ChIPall.ents, 
+				ChIPtissCorr$ChIPall.rels,
+				dges)
+```
+
+
+### Advanced Analysis - CXCL12 v TGFB
 
 ### Load DGE data
 The first step is to read in the DGE tables, they must have at least the columns mentioned in [input requirements], names not duplicated.  Here we do so with a list approach, creating a list of all the DGE files in the specified directory.  This is not necessary, but CIE will allow you to run the whole list of DGE files at once.  For the sake of brevity in the example output, that is not the process shown here.
