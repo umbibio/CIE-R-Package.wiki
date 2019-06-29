@@ -5,19 +5,19 @@
 
 ## Information on Existing Preprocessed Data 
 
-#### The Intraction Types that we are considering in this pipeline: 
+#### The Interaction Types that we are considering in this pipeline: 
 
 1. Transcriptional Regulatory Interactions, such as TF-gene interactions
-1. Post-Transcriptional Regulatory interactions, such a micro-RNA, Transcript Interactions
-1. Protein-Protein interactions
+2. Post-Transcriptional Regulatory interactions, such a micro-RNA, Transcript Interactions
+3. Protein-gene interactions
 
 ####   First step
  Extracting high-confidence interaction from experimental interaction sources
 
-*  TF-Gene interactions from CHIP-Seq experiments(CHIP Atlas)
-*  Curated TF-Gene, or Protein-Protein interactions from TRED, STRINGDB
+*  TF-Gene interactions from ChIP-seq experiments(ChIP-Atlas)
+*  Curated TF-Gene, or Protein-gene interactions from TRRUST, TRED, and STRING-DB
 
-Each extracted dataset should have two tab delimited text files, one including information on the nodes in the network (entities) and the other information on edges (relationships) between the nodes.These files are called KB.ents and KB.rels, each with 4 mandatory columns. 
+Each network has two tab-delimited text files, one including information on the nodes in the network (entities) and the other information on edges (relationships) between the nodes. These files are called KB.ents and KB.rels. The files have 4 mandatory columns. 
 
   * KB.ents
 
@@ -35,11 +35,10 @@ Each extracted dataset should have two tab delimited text files, one including i
     * trguid: uid of the target node (must match the uid in entity file) 
     * type: Type of interaction (one of increase, for up regulation, decrease, for down regulation, and Conflict for missing or conflicting information)
 
-There is an R code available on this repository called parseKB.R that parses each database and creates the rels and ents file. STRING, TRED and CHIP-seq databases have been already parsed. So You can use the KB.ents and KB.rels files available on the data folder. 
+Custom User-povided networks must follow the same format as above.
 
-
-##### Using CHIP atlas parsed files. 
-###### you can replace CHIP database with other parsed networks such as TRED, STRING and etc. 
+##### Using CHIP atlas parsed files (downlaodable from [here](https://markov.math.umb.edu/app/cie)). 
+###### you can replace CHIP database with other parsed networks: TRRUST, TRED, STRING-DB. 
 ```r
 ents.file.CHIP <- '/path/to/ents.CHIP/'
 rels.file.CHIP <- '/path/to/rels.CHIP/'
@@ -47,7 +46,7 @@ rels.file.CHIP <- '/path/to/rels.CHIP/'
 ents.ChIP <- read.table(ents.file.ChIP, sep = "\t", header = TRUE, stringAsFActors = FALSE)
 rels.ChIP <- read.table(rels.file.ChIP, sep = "\t", header = TRUE, stringAsFActors = FALSE)
 ```
-###### Take a look at part of CHIP.ents and CHIP.rels as examples.
+###### CHIP.ents and CHIP.rels look like this:
 
 <table class="image">
 <caption align="bottom">CHIP.ents</caption>
@@ -59,17 +58,13 @@ rels.ChIP <- read.table(rels.file.ChIP, sep = "\t", header = TRUE, stringAsFActo
 <tr><td><img src="https://github.com/umbibio/CIE/blob/master/inst/images/chip.rels.jpg" width="250"></td></tr>
 </table>
 
-
-
 #### Second step
 
-Obtaining more information about Transcription Factors from Human Genome Annotation(mart_human_TFs) and BHLH Transcription Factor(BHLH_TFS) and add those information to the ents file.
+Obtaining more information about Transcription Factors from Human Genome Annotation(mart_human_TFs) to add to the ents file.
 
 ```r
 hs.TSs <- read.csv('/path/to/mart_human_TFs.csv')
-bHLH.TFs <- read.table('/path/to/BHLH_TFs.txt', sep = '\t', header = T, stringsAsFactors = F)
 
-ents.CHIP <- ents.CHIP %>% mutate(isTF = name %in% hs.TSs$HGNC.symbol)
 ents.CHIP <- ents.CHIP %>% mutate(isTF = name %in% hs.TSs$HGNC.symbol)
 ```
 
