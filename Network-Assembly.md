@@ -10,10 +10,12 @@ Networks in CIE must be described by two files.  These files are usually written
 
 ### databaseName.ents
 Must consist of the following columns
+
 * uid: an integer which acts as a unique identifier.  Synonymous with row number but included as a column for easier operations.
 * name: HGNC symbol
 * id: Entrez id
 * type: biotype, one of Protein or mRNA.
+
 An example of such a table is shown below
 <table class="image">
 <caption align="bottom">ChiP.ents</caption>
@@ -22,10 +24,12 @@ An example of such a table is shown below
 
 ### databaseName.rels
 Must consist of the following columns
+
 * uid: an integer which acts as a unique identifier.  Distinct from the uid in ents.  Synonymous with row number but included as a column for easier operations.
 * srcuid: the ents uid of the source node, or regulator
 * trguid: the ents uid of the target node
 * type: type of interaction, must be one of increase, decrease, or conflict.  These correspond to up regulation, down regulation, and missing or conflicting information respectively.
+
 An example of such a table is shown below
 <table class="image">
 <caption align="bottom">ChiP.rels</caption>
