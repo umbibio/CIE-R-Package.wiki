@@ -1,113 +1,41 @@
 ## Table of Contents
-[Information on Existing Preprocessed Data](#information-on-existing-preprocessed-data)  
-  
-[Pointers for Gathering and Preprocessing Data for other Conditions](#pointers-for-gathering-and-preprocessing-data-for-other-conditions)
+[Requirements for Networks in CIE](#Requirements-for-Networks-in-CIE)
 
-## Information on Existing Preprocessed Data 
+[Using Custom Networks](#Using-Custom-Networks)
 
-#### The Interaction Types that we are considering in this pipeline: 
+[Where to Get Data](#Where-to-Get-Data)
 
-1. Transcriptional Regulatory Interactions, such as TF-gene interactions
-2. Post-Transcriptional Regulatory interactions, such a micro-RNA, Transcript Interactions
-3. Protein-gene interactions
+## Requirements for Networks in CIE
+Networks in CIE must be described by two files.  These files are usually written to disk.  However, sometimes the network is too large and requires filtering.  In this case, the data may be stored in another format and desired portions returned as two data frames by a function.  In either case, the two tables must be as follows.
 
-####   First step
- Extracting high-confidence interaction from experimental interaction sources
-
-*  TF-Gene interactions from ChIP-seq experiments(ChIP-Atlas)
-*  Curated TF-Gene, or Protein-gene interactions from TRRUST, TRED, and STRING-DB
-
-Each network has two tab-delimited text files, one including information on the nodes in the network (entities) and the other information on edges (relationships) between the nodes. These files are called KB.ents and KB.rels. The files have 4 mandatory columns. 
-
-  * KB.ents
-
-    * uid: an integer, a unique identifier for each node
-
-    * name: HGNC symbol of the entity
-
-    * id: Entrez id of the entity
-
-    * type: Biotype, one of the Protein, mRNA, Compound, Drug, etc.
-
-  * KB.rels 
-    * uid: Unique integer identifier of the interaction (edge)
-    * srcuid: uid of the source node (must match the uid in entity file)
-    * trguid: uid of the target node (must match the uid in entity file) 
-    * type: Type of interaction (one of increase, for up regulation, decrease, for down regulation, and Conflict for missing or conflicting information)
-
-Custom User-povided networks must follow the same format as above.
-
-##### Using CHIP atlas parsed files (downlaodable from [here](https://markov.math.umb.edu/app/cie)). 
-###### you can replace CHIP database with other parsed networks: TRRUST, TRED, STRING-DB. 
-```r
-ents.file.CHIP <- '/path/to/ents.CHIP/'
-rels.file.CHIP <- '/path/to/rels.CHIP/'
-
-ents.ChIP <- read.table(ents.file.ChIP, sep = "\t", header = TRUE, stringAsFActors = FALSE)
-rels.ChIP <- read.table(rels.file.ChIP, sep = "\t", header = TRUE, stringAsFActors = FALSE)
-```
-###### CHIP.ents and CHIP.rels look like this:
-
+### databaseName.ents
+Must consist of the following columns
+* uid: an integer which acts as a unique identifier.  Synonymous with row number but included as a column for easier operations.
+* name: HGNC symbol
+* id: Entrez id
+* type: biotype, one of Protein or mRNA.
+An example of such a table is shown below
 <table class="image">
-<caption align="bottom">CHIP.ents</caption>
+<caption align="bottom">ChiP.ents</caption>
 <tr><td><img src='https://github.com/umbibio/CIE/blob/master/inst/images/chip.ents.jpg' width="250"></td></tr>
 </table>
 
+### databaseName.rels
+Must consist of the following columns
+* uid: an integer which acts as a unique identifier.  Distinct from the uid in ents.  Synonymous with row number but included as a column for easier operations.
+* srcuid: the ents uid of the source node, or regulator
+* trguid: the ents uid of the target node
+* type: type of interaction, must be one of increase, decrease, or conflict.  These correspond to up regulation, down regulation, and missing or conflicting information respectively.
+An example of such a table is shown below
 <table class="image">
-<caption align="bottom">CHIP.rels</caption>
+<caption align="bottom">ChiP.rels</caption>
 <tr><td><img src="https://github.com/umbibio/CIE/blob/master/inst/images/chip.rels.jpg" width="250"></td></tr>
 </table>
 
-#### Second step
+Additional columns containing metadata about the rels entries may be included.  However this is not used by the CIE package in any form of enrichment.  
 
-Obtaining more information about Transcription Factors from Human Genome Annotation(mart_human_TFs) to add to the ents file.
+## Using Custom Networks
+Since custom network file names are not known to the runCIE function, you must supply the rels and ents data frames using the parameters ents and rels.
 
-```r
-hs.TSs <- read.csv('/path/to/mart_human_TFs.csv')
-
-ents.CHIP <- ents.CHIP %>% mutate(isTF = name %in% hs.TSs$HGNC.symbol)
-```
-
-<table class="image">
-<caption align="bottom">CHIP.ents</caption>
-<tr><td><img src="https://github.com/umbibio/CIE/blob/master/inst/images/chip_tf.jpg" width="300"></td></tr>
-</table>
-
-## Pointers for Gathering and Preprocessing Data for other Conditions
-
-### ChIP Atlas
-There are at least one function and one shell script that are needed to fetch and transmute raw ChIP Atlas data into the datatype required by CIE.  To get the data from ChIP Atlas, you can use the following shell script, located in [CIE/inst/dataPreProcessing/shell-scripts/ChIP-Atlas](https://github.com/umbibio/CIE/blob/master/inst/dataPreProcessing/shell-scripts/ChIP-Atlas/command.txt).  It relies on a list of antigens, which we provide for the human portion of ChIP Atlas in the same folder. To review other genomes and the download options available for them, you can visit the index page [here](http://dbarchive.biosciencedbc.jp/kyushu-u/).  Overall, you just need a simple shell script to download all the tables.   
-Once you have done this, you can process the ChIP Atlas data for use in one of two ways.  The first of these is to process it so it can be filtered by our filtering function.  The second of these is to process the entire database directly to .ents and .rels tables, which is not recommended for large subsets of the database.  
-  
-[Jump to Process to Filter Later](#processing-to-filter-later)  
-[Jump to Process Without Filtering](#processing-without-filtering)  
-### Processing to Filter Later
-To get started, you will need to source the file parseKBs.R, which is located in inst/data
-To process the data to filter later, execute the following command after installing and loading CIE in your R environment.  
-```r
-chip-atlas <- parseChIP("path/to/tsv/files/", processToFilterLater=TRUE)
-```  
-Please note, if you are using a genome whose structure does not have the regulator name in the title of the table, you will have to modify the source code.  The end result should be a list of data frames, each with the following features:
-* Each table depicts interactions with a unique regulator
-* The first column is the name of the regulator, repeated
-* The remaining columns are:
- * The name of the target
- * The average binding score across experiments for that target
- * The remaining variable number of columns should be the experiment-specific binding scores for each target, where each column contains a unique experiment.  
-  
-Once this has been done, you can write your new chip-atlas file with an appropriately named .rds file.  Current functions expect the file to be named chip-atlas-*kb.rds where * is one of 1, 5, or 10.  If you need a different file name, you can change the line of filterChIPAtlas where the .rds file is read in to accommodation this.  Below is an example of how you could save and use the code if the tables you pulled are the targets where binding occurred within 1kb of the TSS.   
-```r
-saveRDS(chip-atlas, "chip-atlas-1kb.rds")
-```
-You could then use this file with filterChIPAtlas without modification  
-```r
-entsRels <- filterChIPAtlas(1, NA, "auto", databaseDir="path/to/directory/where/you/saved/the/rds")
-```  
-### Processing Without Filtering
-To generate .ents and .rels tables from the entire set of downloaded files from ChIP Atlas without filtering you can run the following commands in an R environment which has CIE installed and loaded.
-```r
-entsRels <- parseChIP(/path/to/downloaded/raw/data/)
-ents <- entsRels$ents
-rels <- entsRels$rels
-```
-For more information on these functions, please review the package documentation.
+## Where to Get Data
+We used publicly available databases of regulator-target interactions to build our network files.  We also used STRINGdb, with the assumption that if a protein targets a protein it also targets that gene.  The networks utilized are [TRED](http://rulai.cshl.edu/cgi-bin/TRED/tred.cgi?process=home), [TRRUST](https://www.grnpedia.org/trrust/), [STRINGdb](https://string-db.org/), and [ChIP Atlas](https://chip-atlas.org/).  While we only provide the network files for humans, other species are available through these databases.  
