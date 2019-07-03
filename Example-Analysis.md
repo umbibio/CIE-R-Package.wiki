@@ -46,6 +46,7 @@ tissChIP.myc  <- runCIE(DGEs=dge,
 			ents=tissChIP$ChIPall.ents,
 			rels=tissChIP$ChIPall.rels,
 			useFile=FALSE)
+head(tissChIP.myc, 20)
 ```
 The top twenty lines of the output are shown below
 <table class="image">
