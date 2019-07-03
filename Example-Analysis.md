@@ -89,14 +89,14 @@ The results can be graphed using our function createCytoGraph and the external l
 ```R
 library(rcytoscapejs)
 
-string  <- lapply(c("ents", "rels"), function(x) {
-    read.table(paste0("path/to/ents/rels/string.", x),
+string  <- lapply(c("string.ents", "string.rels"), function(x) {
+    read.table(paste0("path/to/string/ents/rels/", x),
                header=T, sep="\t")
 })
 names(string)  <- c("ents", "rels")
 
-trrust  <- lapply(c("ents", "rels"), function(x) {
-    read.table(paste0("path/to/ents/rels/TRRUST.", x),
+trrust  <- lapply(c("TRRUST.ents", "TRRUST.rels"), function(x) {
+    read.table(paste0("path/to/TRRUST/ents/rels/", x),
                header=T, sep="\t")
 })
 names(trrust)  <- c("ents", "rels")
