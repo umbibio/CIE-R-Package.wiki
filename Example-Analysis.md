@@ -23,6 +23,7 @@ Before running CIE, you will need to download the required input network files a
 ## Reading the Input
 The first step is to read the differential gene expression (DGE) file into a data frame. 
 ```R
+library(CIE)
 dge  <- read.table("/path/to/sample/inputs/sample_input_myc.txt",
 		   header=T, sep="\t")
 ```
