@@ -1,5 +1,5 @@
 ## Table of Contents
-[Files Used](#Files-Used)
+[Getting Started](#Getting-Started)
 
 [Reading the Input](#Reading-the-Input)
 
@@ -11,9 +11,10 @@
 
 [Pathway Enrichment](#Pathway-Enrichment)
 
-## Files Used
-1. Sample Input MYC - sample_input_myc.txt 
-2. Tissue Corrected ChIP - tissueCorrectedChIP/ 
+## Getting started
+Before running CIE, you will need to download the required input network files and sample differential gene expression (DGE) profile from [here](https://markov.math.umb.edu/app/cie). These files include:
+1. Input DGE profile from MYC overexpression - sample_input_myc.txt 
+2. Tissue Corrected ChIP-network - tissueCorrectedChIP/ 
 3. STRINGdb Ents - string.ents
 4. STRINGdb Rels - string.rels
 5. TRRUST Ents - TRRUST.ents
@@ -26,8 +27,7 @@ dge  <- read.table("/path/to/sample/inputs/sample_input_myc.txt",
 		   header=T, sep="\t")
 ```
 ## Preparing the Networks
-We will be using three networks: TRRUST, STRINGdb, and Tissue Corrected ChIP.  To load 
-the Tissue Corrected ChIP network we will use a function call.  Here we are using the
+We will be using three networks: TRRUST, STRINGdb, and Tissue Corrected ChIP.  To load the Tissue Corrected ChIP network we will use a function call.  Here we are using the
 network valid across multiple tissues, "all".
 
 ```R
