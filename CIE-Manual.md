@@ -7,8 +7,6 @@ This page provides the instructions for running active regulator inference analy
 ## Table of Contents
 [Input Requirements](#Input-Requirements)
 
-[Graphing Legend](#Graphing-Legend)
-
 [Additional Information](#Additional-Information)
 
 ## Input Requirements
