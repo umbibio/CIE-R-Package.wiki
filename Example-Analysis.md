@@ -60,7 +60,8 @@ For the STRINGdb network, we will use the Quaternary enrichment method since it 
 string.myc  <- runCIE(DGEs=dge,
 		      methods="Quaternary",
 		      databaseType="string",
-		      databaseDir="path/to/ents/and/rels/files/")
+		      databaseDir="path/to/string/ents/and/rels/files/")
+head(string.myc, 20)
 ```
 The top twenty lines of output are shown below
 <table class="image">
@@ -74,7 +75,8 @@ TRRUST is an unsigned network so we will  use the Fisher enrichment method.
 trrust.myc  <- runCIE(DGEs=dge,
 		      methods="Fisher",
 		      databaseType="TRRUST",
-		      databaseDir="path/to/ents/and/rels/files/")
+		      databaseDir="path/to/TRRUST/ents/and/rels/files/")
+head(trrust.myc, 20)
 ```
 The top twenty lines of output are shown below
 <table class="image">
