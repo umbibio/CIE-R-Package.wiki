@@ -12,7 +12,7 @@
 [Pathway Enrichment](#Pathway-Enrichment)
 
 ## Getting started
-Before running CIE, you will need to download the required input network files and sample differential gene expression (DGE) profile from [here](https://markov.math.umb.edu/app/cie). These files include:
+Before running CIE, you will need to download the required input network files and sample differential gene expression (DGE) profile from [here](https://markov.math.umb.edu/app/cie). All required data files are withing CIEdata folder. This folder contains the following files:
 1. Input DGE profile from MYC overexpression - sample_input_myc.txt 
 2. Tissue Corrected ChIP-network - tissueCorrectedChIP/ 
 3. STRINGdb Ents - string.ents
@@ -20,12 +20,15 @@ Before running CIE, you will need to download the required input network files a
 5. TRRUST Ents - TRRUST.ents
 6. TRRUST Rels - TRRUST.rels
 
+In the following, path/to/CIEdata/ must be replaced with the path to the location where you placed and unzipped the CIEdata folder. 
+ 
 ## Reading the Input
 The first step is to read the differential gene expression (DGE) file into a data frame. 
 ```R
 library(CIE)
-dge  <- read.table("/path/to/sample/inputs/sample_input_myc.txt",
+dge  <- read.table("path/to/CIEdata/sample_input_myc.txt",
 		   header=T, sep="\t")
+head(dge, 20)
 ```
 ## Preparing the Networks
 We will be using three networks: TRRUST, STRINGdb, and Tissue Corrected ChIP.  To load the Tissue Corrected ChIP network we will use a function call.  Here we are using the
@@ -34,7 +37,7 @@ network valid across multiple tissues, "all".
 ```R
 
 tissChIP  <- filterChIPAtlas(NA, NA, NA, cellLineType="all", tissueCorrect=TRUE,
-			     databaseDir="path/to/tissueCorrectedChIP/")
+			     databaseDir="path/to/CIEdata/tissueCorrectedChIP/")
 ```
 The ent and rels files of TRRUST and STRINGdb need only be downloaded.
 ## Running Enrichment
@@ -60,7 +63,7 @@ For the STRINGdb network, we will use the Quaternary enrichment method since it 
 string.myc  <- runCIE(DGEs=dge,
 		      methods="Quaternary",
 		      databaseType="string",
-		      databaseDir="path/to/string/ents/and/rels/files/")
+		      databaseDir="path/to/CIEdata/")
 head(string.myc, 20)
 ```
 The top twenty lines of output are shown below
@@ -75,7 +78,7 @@ TRRUST is an unsigned network so we will  use the Fisher enrichment method.
 trrust.myc  <- runCIE(DGEs=dge,
 		      methods="Fisher",
 		      databaseType="TRRUST",
-		      databaseDir="path/to/TRRUST/ents/and/rels/files/")
+		      databaseDir="path/to/CIEdata/")
 head(trrust.myc, 20)
 ```
 The top twenty lines of output are shown below
@@ -90,13 +93,13 @@ The results can be graphed using our function createCytoGraph and the external l
 library(rcytoscapejs)
 
 string  <- lapply(c("string.ents", "string.rels"), function(x) {
-    read.table(paste0("path/to/string/ents/rels/", x),
+    read.table(paste0("path/to/CIEdata/", x),
                header=T, sep="\t")
 })
 names(string)  <- c("ents", "rels")
 
 trrust  <- lapply(c("TRRUST.ents", "TRRUST.rels"), function(x) {
-    read.table(paste0("path/to/TRRUST/ents/rels/", x),
+    read.table(paste0("path/to/CIEdata/", x),
                header=T, sep="\t")
 })
 names(trrust)  <- c("ents", "rels")
