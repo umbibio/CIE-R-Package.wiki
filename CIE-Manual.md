@@ -2,7 +2,7 @@
 #  **CIE**: Causal Inference Engine: Directional Enrichment Analysis on Biological Networks
 
 ## Introduction
-This page provides the instructions for running active regulator inference analysis using the CIE R-package.
+This page provides the instructions for running active regulator inference analysis using the CIE R-package. CIE includes many options for running inference, processing networks and visualizations. To see these options run ?runCIE from the R console in which CIE library is loaded.
 
 ## Table of Contents
 [Input Requirements](#Input-Requirements)
