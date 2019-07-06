@@ -30,6 +30,11 @@ dge  <- read.table("path/to/CIEdata/sample_input_myc.txt",
 		   header=T, sep="\t")
 head(dge, 20)
 ```
+<table class="image">
+<caption align="bottom">Top twenty rows of MYC DGE table</caption>
+<tr><td><img src='https://github.com/umbibio/CIE-R-Package/blob/master/inst/images/dgeMYC.jpg'></td></tr>
+</table>
+
 ## Preparing the Networks
 We will be using three networks: TRRUST, STRINGdb, and Tissue Corrected ChIP.  To load the Tissue Corrected ChIP network we will use a function call.  Here we are using the
 network valid across multiple tissues, "all".
