@@ -7,6 +7,8 @@ This page provides the instructions for running active regulator inference analy
 ## Table of Contents
 [Input Requirements](#Input-Requirements)
 
+[Graphing Legend](#Graphing-Legend)
+
 [Additional Information](#Additional-Information)
 
 ## Input Requirements
@@ -17,6 +19,13 @@ Users must provide the following required inputs:
    - Fold Change as: FC, fold, FoldChange
 2. databaseType and databaseDir, corresponding to the name and files for one of our supported networks,  or ents and rels data frames.
 3. Inference method: one of Fisher, Ternary, or Quaternary.
+
+## Graphing Legend
+The package we use to display graphs does not allow legends.  For your convenience, the legend is shown below.
+<table class="image">
+<caption align="bottom">Graphing Legend</caption>
+<tr><td><img src='https://github.com/umbibio/CIE-R-Package/blob/master/inst/images/legend.jpg' width="250"></td></tr>
+</table>
 
 ## Additional Information
 
